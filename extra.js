@@ -1,20 +1,9 @@
 const FORM_ENDPOINT = "https://formspree.io/f/maejlzwa";
-const MUSIC = "music.mp3";
 
 document.head.insertAdjacentHTML(
   "beforeend",
   '<link rel="stylesheet" href="extra.css">',
 );
-
-const music = new Audio(MUSIC);
-music.loop = true;
-const play = () =>
-  music
-    .play()
-    .then(() => removeEventListener("pointerdown", play))
-    .catch(() => {});
-addEventListener("pointerdown", play);
-play();
 
 document.querySelector("main").insertAdjacentHTML(
   "beforeend",

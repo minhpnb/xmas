@@ -573,6 +573,7 @@ function show(id, ready) {
 }
 
 $("envelope").addEventListener("click", () => {
+  $("music").play().catch(() => {});
   const box = $("envelope").getBoundingClientRect();
   $("envelope").disabled = true;
   $("envelope").classList.add("open");
