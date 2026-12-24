@@ -1,4 +1,4 @@
-const EMAIL = "ng.tuanthanh1710@gmail.com";
+const FORM_ENDPOINT = "https://formspree.io/f/maejlzwa";
 const MUSIC = "music.mp3";
 
 document.head.insertAdjacentHTML(
@@ -62,7 +62,7 @@ $("send").onclick = async (event) => {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 15000);
   try {
-    const response = await fetch("https://formsubmit.co/ajax/" + EMAIL, {
+    const response = await fetch(FORM_ENDPOINT, {
       method: "POST",
       signal: controller.signal,
       headers: {
@@ -70,12 +70,12 @@ $("send").onclick = async (event) => {
         Accept: "application/json",
       },
       body: JSON.stringify({
-        _subject: "Gửi lời nhắn",
+        subject: "Gửi lời nhắn",
         message: `Gửi lời nhắn '${message.value}'`,
       }),
     });
-    if (!response.ok || String((await response.json()).success) !== "true") {
-      throw new Error("FormSubmit did not accept the submission");
+    if (!response.ok) {
+      throw new Error("Formspree did not accept the submission");
     }
   } catch {
     status.textContent = "Cậu bấm Gửi đi để thử lại nhé.";
