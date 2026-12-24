@@ -145,7 +145,9 @@ async function merry() {
   box.hidden = false;
   document.body.insertAdjacentHTML(
     "beforeend",
-    `<div class="sleigh" aria-hidden="true">🦌🦌🛷✨</div>`,
+    `<div class="sleigh" aria-hidden="true">
+      <span class="sleigh-scene"><span class="sleigh-sprite"></span></span>
+    </div>`,
   );
   if (!calm) {
     for (let i = 0; i < 9; i++) setTimeout(() => firework(box), 1200 + i * 650);

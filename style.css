@@ -164,8 +164,41 @@ body.quiet #flowers { opacity: .25; }
 .twinkles i { position: fixed; z-index: -1; font-style: normal; color: #ffe9b0; animation: blink 2s ease-in-out infinite; }
 #again { background: #ffffff14; border: 1px solid #ffd66b; color: #ffe9b0; }
 s { position: fixed; z-index: 8; width: 5px; height: 5px; border-radius: 50%; pointer-events: none; }
-.sleigh { position: fixed; bottom: 4%; left: 0; z-index: 8; font-size: 28px; white-space: nowrap; pointer-events: none; transform: translateX(-120%); animation: fly-by 9s linear 2s infinite; }
-@keyframes fly-by { from { transform: translate(100vw, 0); } to { transform: translate(-200px, -30px); } }
+.sleigh {
+  position: fixed;
+  bottom: max(4%, env(safe-area-inset-bottom));
+  left: 0;
+  z-index: 8;
+  width: clamp(104px, 32vw, 144px);
+  pointer-events: none;
+  animation: fly-by 9s linear 1s infinite both;
+}
+.sleigh-scene { position: relative; display: block; animation: sleigh-bob 1.28s ease-in-out infinite; }
+.sleigh-sprite {
+  display: block;
+  aspect-ratio: 3;
+  background: url("sleigh-gallop.webp") 0 0 / 100% 400% no-repeat;
+  filter: drop-shadow(0 4px 6px #14091e99);
+  animation: sleigh-gallop .64s steps(4, end) infinite;
+}
+.sleigh-scene::after {
+  content: "✦ ✧";
+  position: absolute;
+  right: 0;
+  bottom: 9%;
+  color: #ffe9a6;
+  font-size: 11px;
+  text-shadow: 0 0 8px #ffbd54;
+  animation: sleigh-sparkles .9s ease-out infinite;
+}
+@keyframes fly-by { from { transform: translate(100vw, 0); } to { transform: translate(-120%, -16px); } }
+@keyframes sleigh-gallop { to { background-position-y: 133.333333%; } }
+@keyframes sleigh-bob { 50% { transform: translateY(-5px) rotate(-1deg); } }
+@keyframes sleigh-sparkles {
+  from { opacity: 0; transform: scale(.6); }
+  30% { opacity: 1; }
+  to { opacity: 0; transform: translate(9px, 3px) scale(.75); }
+}
 #words.shake { animation: shake .12s linear infinite; }
 @keyframes shake { 25% { transform: translate(-3px, 2px); } 75% { transform: translate(3px, -2px) scale(1.03); } }
 @media (prefers-reduced-motion: reduce) { .lights i, #merry *, #merry b, .sleigh { animation: none; } .sleigh { display: none; } }
