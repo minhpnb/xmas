@@ -1,0 +1,25 @@
+#flowers { transition: transform 1s ease-in, opacity 1s; }
+#flowers.away { transform: scale(2.2) rotate(8deg); opacity: 0; }
+.note { position: relative; width: min(100%, 460px); display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 20px 18px; border-radius: 8px 26px; background: #fffaf2; box-shadow: 0 24px 60px #8743584d, inset 0 0 0 6px #fffaf2, inset 0 0 0 8px #e9a7b5; animation: pop .8s cubic-bezier(.2, 1.4, .4, 1); }
+.note h2 { font: 700 30px "Dancing Script", cursive; color: #b3285a; }
+.note textarea, #ans { width: 100%; height: 62vh; height: 62dvh; resize: none; border: 0; outline: 0; font: 18px/34px "Patrick Hand", cursive; color: #5b2e3b; background: repeating-linear-gradient(transparent 0 33px, #e8b9bd 33px 34px) local; }
+.note.fly { animation: fly 1.3s ease-in forwards; }
+@keyframes pop { from { transform: scale(.3) rotate(-8deg); opacity: 0; } }
+@keyframes fly { 25% { transform: scale(.5) rotate(-6deg); } to { transform: translate(90vw, -90vh) scale(.05) rotate(35deg); opacity: 0; } }
+.deco i { position: absolute; bottom: -30px; color: #e56b8c; font-style: normal; font-size: 22px; animation: rise 12s linear infinite; }
+@keyframes rise { to { transform: translateY(-110vh) rotate(360deg); opacity: 0; } }
+#tree { position: fixed; inset: 0; background: linear-gradient(#08142e, #1c3563 70%, #4a6492); touch-action: none; overflow: hidden; }
+#xmas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hint { position: absolute; top: 14px; left: 16px; right: 16px; color: #fff3d6; }
+.tag { position: absolute; left: 0; top: 0; width: 44px; height: 36px; border: 2px solid #e2b45c; border-radius: 6px; background: #fff8e8; font-size: 20px; cursor: pointer; box-shadow: 0 0 14px #ffd978; }
+.tag.done { background: #ffc9d8; }
+#card { margin: auto; width: min(90vw, 360px); height: min(80vh, 540px); border: 0; background: none; overflow: visible; perspective: 1200px; }
+#card::backdrop { background: #000a; }
+.flip { position: relative; height: 100%; transform-style: preserve-3d; transition: transform .7s; }
+.flipped .flip { transform: rotateY(180deg); }
+.face { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 18px; border-radius: 16px; background: #fffaf2; color: #6d3f4c; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.back2 { transform: rotateY(180deg); }
+#photo { width: min(100%, 48vh); aspect-ratio: 1; object-position: center; object-fit: cover; border-radius: 8px; }
+#cap { font: 20px "Patrick Hand", cursive; }
+.x { position: absolute; z-index: 2; top: -14px; right: -8px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: #fff; }
+.link { border: 0; background: none; color: #873e58; text-decoration: underline; }

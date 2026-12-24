@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#1d1a3a" />
+    <title>Xmas Card ♡</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Mali:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="snow" aria-hidden="true"></canvas>
+    <canvas id="flowers" aria-hidden="true"></canvas>
+
+    <main>
+      <section id="intro" class="screen">
+        <h1>For you</h1>
+        <p>Có một điều nhỏ xinh đang chờ cậu mở ra...</p>
+        <button id="envelope" type="button" aria-label="Mở lá thư">
+          <span class="back"></span><span class="front"></span
+          ><span class="flap"></span><span class="seal">♥</span>
+        </button>
+        <p>Chạm vào phong bì để mở nhé</p>
+      </section>
+
+      <section id="letter" class="screen" hidden>
+        <article class="paper">
+          <img class="corner first" alt="" />
+          <img class="corner last" alt="" />
+          <div id="scroll" title="Chạm để hiện hết thư">
+            <p id="text" aria-hidden="true"></p>
+          </div>
+          <button id="done" class="btn" type="button">Tớ đọc xong rồi</button>
+        </article>
+      </section>
+
+      <section id="finale" class="screen" hidden>
+        <div id="words"></div>
+        <div id="merry" hidden></div>
+        <button id="again" class="btn" type="button" hidden>Đọc lại thư</button>
+      </section>
+    </main>
+    <canvas id="dust" aria-hidden="true"></canvas>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script src="main.js"></script>
+    <script src="extra.js"></script>
+    <script src="ending.js"></script>
+  </body>
+</html>
