@@ -132,7 +132,7 @@ body.quiet #flowers { opacity: .25; }
 #reply #msg { font-size: 17px; user-select: text; -webkit-user-select: text; pointer-events: auto; }
 /* Điện thoại: lá thư nổi trên nền hoa như một hộp thoại */
 @media (max-width: 699px) {
-  #letter { padding: 44px 20px 34px; }
+  #letter { padding: 44px 20px 34px; overflow: clip; }
   #letter .paper { padding: 40px 22px 38px; box-shadow: 0 0 0 4px #fff8, 0 18px 50px #2a0d2ccc, inset 0 0 0 1px #e9a7b5; }
   #letter .corner { width: 56px; }
 }

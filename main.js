@@ -10,7 +10,7 @@ const rand = (a, b) => a + Math.random() * (b - a);
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const isPhone = innerWidth < 700;
+const phoneLayout = matchMedia("(max-width: 699px)");
 const font = document.createElement("link");
 font.rel = "stylesheet";
 font.href =
@@ -19,7 +19,8 @@ document.head.append(font);
 
 const look = document.createElement("style");
 look.textContent = `
-#text{font-family:"Patrick Hand","Segoe UI",sans-serif!important;font-size:${isPhone ? "clamp(17px,4.8vw,20px)" : "20px"}!important;line-height:1.65!important;letter-spacing:.2px;color:#4a2c35!important;text-align:left!important;white-space:pre-wrap}
+#text{font-family:"Patrick Hand","Segoe UI",sans-serif!important;font-size:20px!important;line-height:1.65!important;letter-spacing:.2px;color:#4a2c35!important;text-align:left!important;white-space:pre-wrap}
+@media ${phoneLayout.media}{#text{font-size:clamp(17px,4.8vw,20px)!important}}
 `;
 document.head.append(look);
 
@@ -89,6 +90,7 @@ const colors = [
   ["#2a6fd1", "#b4d9ff"],
   ["#ea4f14", "#ffc988"],
   ["#a80f3f", "#f36c90"],
+  ["#e47d05", "#ffe278"],
 ];
 
 const rose = (c) =>
@@ -291,12 +293,13 @@ const flyers = [];
 function prepareFlowers() {
   const W = innerWidth,
     H = innerHeight;
-  const phone = isPhone;
+  const phone = phoneLayout.matches;
+  flyers.length = 0;
   const k = phone
     ? Math.min(W / 420, 1) * 0.7
     : Math.max(0.85, Math.min(1.25, Math.min(W, H) / 640));
 
-  const dens = phone ? 0.42 : Math.max(0.55, Math.min(1, (W + H) / 2300));
+  const dens = phone ? 0.48 : Math.max(0.55, Math.min(1, (W + H) / 2300));
 
   const mx = phone ? 46 : Math.max(46, (W - 500) / 2);
   const my = phone ? 80 : 70;
@@ -342,14 +345,25 @@ function prepareFlowers() {
   });
 
   if (phone) {
-    const r = document.querySelector(".paper").getBoundingClientRect();
-    for (const y of [r.top, r.bottom])
-      for (let x = r.left + 8; x < r.right; x += 34)
-        spots.push({
-          x: x + rand(-8, 8),
-          y: y + rand(-7, 7),
-          size: rand(30, 46),
-        });
+    const { left, right, top, bottom } = document.querySelector(".paper").getBoundingClientRect();
+    const addFlower = (x, y, min, max) => {
+      spots.push({ x: x + rand(-4, 4), y: y + rand(-4, 4), size: rand(min, max) });
+    };
+
+    // Hai hàng so le ở đầu và chân thư để hoa phủ đều các khoảng hở.
+    for (let x = 16; x < W; x += 31) {
+      addFlower(x, top + 4, 34, 47);
+      addFlower(x, bottom - 4, 34, 47);
+      addFlower(x - 12, top - 19, 24, 36);
+      addFlower(x - 12, bottom + 16, 24, 36);
+    }
+
+    for (let y = top + 28; y < bottom - 18; y += 36) {
+      addFlower(left + 5, y, 28, 36);
+      addFlower(right - 5, y + 12, 28, 36);
+      addFlower(left - 11, y + 17, 23, 32);
+      addFlower(right + 11, y - 5, 23, 32);
+    }
   }
 
   spots.forEach((spot, i) => {
@@ -494,19 +508,21 @@ function bloom(originX, originY) {
       );
     }
 
-    // Điện thoại: phần giữa thư che hoa; đầu và cuối thư vẫn có hoa nổi đè lên
-    if (isPhone && !$("letter").hidden) {
-      const r = document.querySelector(".paper").getBoundingClientRect();
-      const top = $("scroll").getBoundingClientRect().top - 8;
-      const h = $("done").getBoundingClientRect().bottom + 8 - top;
+    // Giữ chỗ đọc và nút bấm thoáng, chừa hai mép giấy cho hoa.
+    if (phoneLayout.matches && !$("letter").hidden) {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(r.left, top, r.width, h);
+      for (const id of ["scroll", "done"]) {
+        const { left, top, width, height } = $(id).getBoundingClientRect();
+        const inset = id === "scroll" ? 2 : 7;
+        ctx.clearRect(left - inset, top - inset, width + 2 * inset, height + 2 * inset);
+      }
     }
   };
 
   resize();
   addEventListener("resize", () => {
     resize();
+    if (!$("letter").hidden) prepareFlowers();
     last = 0;
     if (calm) draw(performance.now());
   });
