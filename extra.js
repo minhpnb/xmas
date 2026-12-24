@@ -24,55 +24,11 @@ document.querySelector("main").insertAdjacentHTML(
   <div class="note">
     <h2>Cậu có muốn gửi gì cho tớ không?</h2><small>(cậu có thể bỏ trống nhé)</small>
     <textarea id="msg" placeholder="Viết cho tớ ở đây..."></textarea>
-    <button id="send" class="btn">Gửi đi ✉</button><p id="err"></p>
+    <button id="send" class="btn" type="button">Gửi đi ✉</button><p id="err" role="status"></p>
   </div>
 </section>`,
 );
 
-const load = () => {
-  try {
-    return JSON.parse(localStorage.getItem("outbox")) || [];
-  } catch {
-    return [];
-  }
-};
-let outbox = load(),
-  sending = false;
-const save = () => {
-  try {
-    localStorage.setItem("outbox", JSON.stringify(outbox));
-  } catch {}
-};
-async function flush() {
-  if (sending) return;
-  sending = true;
-  while (outbox.length) {
-    try {
-      const res = await fetch("https://formsubmit.co/ajax/" + EMAIL, {
-        method: "POST",
-        keepalive: true,
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify(outbox[0]),
-      });
-      if (String((await res.json()).success) !== "true") break;
-      outbox.shift();
-      save();
-    } catch {
-      break;
-    }
-  }
-  sending = false;
-}
-const mail = (subject, message) => {
-  outbox.push({ _subject: subject, message });
-  save();
-  flush();
-};
-flush();
-setInterval(flush, 15000);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function closeLetter() {
@@ -93,9 +49,44 @@ async function closeLetter() {
   show("reply");
 }
 
-$("send").onclick = async () => {
-  $("send").disabled = true;
-  mail("Gửi lời nhắn", `Gửi lời nhắn '${$("msg").value}'`);
+$("send").onclick = async (event) => {
+  const button = event.currentTarget;
+  if (button.disabled) return;
+
+  const message = $("msg");
+  const status = $("err");
+  button.disabled = true;
+  message.readOnly = true;
+  status.textContent = "Đang gửi lời nhắn…";
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+  try {
+    const response = await fetch("https://formsubmit.co/ajax/" + EMAIL, {
+      method: "POST",
+      signal: controller.signal,
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        _subject: "Gửi lời nhắn",
+        message: `Gửi lời nhắn '${message.value}'`,
+      }),
+    });
+    if (!response.ok || String((await response.json()).success) !== "true") {
+      throw new Error("FormSubmit did not accept the submission");
+    }
+  } catch {
+    status.textContent = "Cậu bấm Gửi đi để thử lại nhé.";
+    message.readOnly = false;
+    button.disabled = false;
+    return;
+  } finally {
+    clearTimeout(timeout);
+  }
+
+  status.textContent = "";
   document.querySelector(".note").classList.add("fly");
   await wait(600);
   document.body.classList.add("quiet");
